@@ -1,0 +1,58 @@
+{
+  "name": "cli-history-for-ide",
+  "displayName": "CLI History Sidebar Chat",
+  "description": "A clean, well-structured side-panel chat extension for VS Code with React, Vite, and HMR.",
+  "version": "1.0.0",
+  "publisher": "opencode",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./server/dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cli-history-sidebar",
+          "title": "CLI History Chat",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "cli-history-sidebar": [
+        {
+          "type": "webview",
+          "id": "cli-history-chat-view",
+          "name": "Chat Panel"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "cli-history-sidebar-chat.resetChat",
+        "title": "Reset Chat",
+        "category": "CLI History Chat"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "compile-server": "node server/build.js",
+    "watch-server": "node server/build.js --watch",
+    "dev-ui": "npm run --prefix ui dev",
+    "build-ui": "npm run --prefix ui build",
+    "dev": "concurrently \"npm run watch-server\" \"npm run dev-ui\"",
+    "build": "node server/build.js && npm run build-ui",
+    "install-all": "npm install && npm install --prefix ui"
+  },
+  "devDependencies": {
+    "@types/node": "^18.15.11",
+    "@types/vscode": "^1.75.0",
+    "concurrently": "^8.0.1",
+    "esbuild": "^0.17.15",
+    "typescript": "^5.0.4"
+  }
+}

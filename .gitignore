@@ -1,0 +1,15 @@
+# Dependency directories
+node_modules/
+
+# Build outputs
+server/dist/
+ui/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code test and local settings
+.vscode-test/
+.history/
+*.log
